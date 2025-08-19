@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cocktail Generator</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🍹Cocktail Generator</h1>
+      <form action="/cocktail" method="POST">
+        <% if (locals.cocktailName && locals.cocktailImageSrc &&        locals.ingredients && cocktailInstructions) { %>
+        <div class="card">
+          <img
+            src="<%= cocktailImageSrc %>"
+            alt="Cocktail image"
+            class="cocktail-img"
+          />
+          <h2><%= cocktailName %></h2>
+          <h3>Ingredients</h3>
+          <ul>
+            <% ingredients.forEach(function(item) { %>
+            <li><%= item %></li>
+            <% }); %>
+          </ul>
+          <h3>Instructions</h3>
+          <p><%= cocktailInstructions%></p>
+        </div>
+        <% } %>
+
+        <button type="submit">Get a Random Cocktail</button>
+      </form>
+    </div>
+  </body>
+</html>
